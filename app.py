@@ -16,13 +16,12 @@ import string
 import pickle
 
 from flask import Flask, render_template, request
-from nltk.corpus import stopwords
-from nltk.stem.porter import PorterStemmer
+
+from cleaning import clean_text
 
 app = Flask(__name__)
 
-STOPWORDS = set(stopwords.words("english"))
-STEMMER = PorterStemmer()
+
 
 # Load the trained model + vectorizer once, at startup
 with open("model/model.pkl", "rb") as f:
@@ -31,15 +30,6 @@ with open("model/model.pkl", "rb") as f:
 with open("model/vectorizer.pkl", "rb") as f:
     vectorizer = pickle.load(f)
 
-
-def clean_text(text: str) -> str:
-    """Same preprocessing used during training — must match exactly."""
-    text = text.lower()
-    text = re.sub(f"[{re.escape(string.punctuation)}]", " ", text)
-    text = re.sub(r"\d+", " ", text)
-    tokens = text.split()
-    tokens = [STEMMER.stem(word) for word in tokens if word not in STOPWORDS and len(word) > 1]
-    return " ".join(tokens)
 
 
 @app.route("/", methods=["GET", "POST"])
