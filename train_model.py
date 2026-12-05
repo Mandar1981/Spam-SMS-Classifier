@@ -21,34 +21,19 @@ import string
 import pickle
 
 import pandas as pd
-from nltk.corpus import stopwords
-from nltk.stem.porter import PorterStemmer
+
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, confusion_matrix, classification_report
-
-STOPWORDS = set(stopwords.words("english"))
-STEMMER = PorterStemmer()
+from cleaning import clean_text
 
 
-def clean_text(text: str) -> str:
-    """
-    Basic text preprocessing:
-    - lowercase
-    - remove punctuation & digits
-    - tokenize on whitespace
-    - remove stopwords
-    - stem each word (running -> run)
-    """
-    text = text.lower()
-    text = re.sub(f"[{re.escape(string.punctuation)}]", " ", text)
-    text = re.sub(r"\d+", " ", text)
-    tokens = text.split()
-    tokens = [STEMMER.stem(word) for word in tokens if word not in STOPWORDS and len(word) > 1]
-    return " ".join(tokens)
+
+
+
 
 
 def load_data(path: str = "spam.csv") -> pd.DataFrame:
